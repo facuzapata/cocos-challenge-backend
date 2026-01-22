@@ -1,0 +1,183 @@
+### Users
+# Crear nuevo usuario
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "email": "nuevo.usuario@example.com"
+}
+
+###
+
+# Error: Email duplicado
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "email": "emiliano@test.com"
+}
+
+###
+
+### Portfolio
+# Obtener portfolio de usuario
+GET http://localhost:3000/portfolio/1
+
+###
+
+### Instruments
+# Buscar por ticker
+GET http://localhost:3000/instruments/search?search=YPF
+
+###
+
+# Buscar por nombre
+GET http://localhost:3000/instruments/search?search=Petróleo
+
+###
+
+### Orders - MARKET BUY
+# Compra MARKET por cantidad
+POST http://localhost:3000/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "instrumentId": 1,
+  "side": "BUY",
+  "type": "MARKET",
+  "quantity": 10
+}
+
+###
+
+# Compra MARKET por monto (calcula quantity automáticamente)
+POST http://localhost:3000/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "instrumentId": 1,
+  "side": "BUY",
+  "type": "MARKET",
+  "amount": 5000
+}
+
+###
+
+### Orders - MARKET SELL
+POST http://localhost:3000/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "instrumentId": 1,
+  "side": "SELL",
+  "type": "MARKET",
+  "quantity": 5
+}
+
+###
+
+### Orders - LIMIT
+# Orden LIMIT de compra
+POST http://localhost:3000/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "instrumentId": 1,
+  "side": "BUY",
+  "type": "LIMIT",
+  "quantity": 10,
+  "price": 750.00
+}
+
+###
+
+# Orden LIMIT de venta
+POST http://localhost:3000/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "instrumentId": 1,
+  "side": "SELL",
+  "type": "LIMIT",
+  "quantity": 5,
+  "price": 800.00
+}
+
+###
+
+### Cash Transfers
+# Transferencia entrante (CASH_IN)
+POST http://localhost:3000/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "instrumentId": 2,
+  "side": "CASH_IN",
+  "type": "MARKET",
+  "quantity": 10000
+}
+
+###
+
+# Transferencia saliente (CASH_OUT)
+POST http://localhost:3000/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "instrumentId": 2,
+  "side": "CASH_OUT",
+  "type": "MARKET",
+  "quantity": 5000
+}
+
+###
+
+### Casos de error
+# Error: fondos insuficientes
+POST http://localhost:3000/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "instrumentId": 1,
+  "side": "BUY",
+  "type": "MARKET",
+  "quantity": 1000000
+}
+
+###
+
+# Error: acciones insuficientes
+POST http://localhost:3000/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "instrumentId": 1,
+  "side": "SELL",
+  "type": "MARKET",
+  "quantity": 1000000
+}
+
+###
+
+# Error: LIMIT sin precio
+POST http://localhost:3000/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "instrumentId": 1,
+  "side": "BUY",
+  "type": "LIMIT",
+  "quantity": 10
+}
+
+###
